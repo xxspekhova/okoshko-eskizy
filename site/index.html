@@ -14,7 +14,7 @@
 <meta property="og:title" content="Наше окошко: женщина женщине — дом">
 <meta property="og:description" content="Попросить о помощи или помочь вещами и делом. Денег не собираем, каждую заявку и каждую помощницу проверяет модератор.">
 <meta property="og:image" content="https://[сайт]/og.png">
-<meta name="theme-color" content="#FAF8F4">
+<meta name="theme-color" content="#1F2B50">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -37,17 +37,61 @@
         <li><a href="#voprosy">Вопросы</a></li>
       </ul>
     </nav>
-    <a class="btn btn--small" href="#" rel="noopener noreferrer">Открыть бота</a>
+    <a class="btn btn--lit btn--small" href="#" rel="noopener noreferrer">Открыть бота</a>
   </div>
 </header>
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="wrap">
+    <div class="wrap hero__in">
+      <div class="hero__art" aria-hidden="true">
+        <svg class="facade" viewBox="24 14 504 326" preserveAspectRatio="xMidYMax meet" focusable="false">
+          <defs>
+            <pattern id="f-wm" x="62" y="138" width="56" height="40" patternUnits="userSpaceOnUse"><rect width="34" height="26" rx="3" fill="#18213F"/></pattern>
+            <pattern id="f-wt" x="414" y="56" width="52" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="16" rx="2" fill="#18213F"/></pattern>
+            <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+          </defs>
+          <g class="moon"><circle cx="232" cy="52" r="17" fill="#F1E3C2"/><circle cx="240" cy="46" r="15" fill="#1F2B50"/></g>
+          <rect x="430" y="24" width="40" height="14" fill="#26345F"/>
+          <rect x="392" y="36" width="128" height="304" fill="#26345F"/>
+          <rect x="414" y="56" width="82" height="256" fill="url(#f-wt)"/>
+          <g fill="#F5CF7E">
+            <rect class="on l5" x="414" y="86" width="30" height="16" rx="2"/>
+            <rect class="on l10" x="466" y="146" width="30" height="16" rx="2"/>
+            <rect class="on l2" x="414" y="206" width="30" height="16" rx="2"/>
+            <rect class="on l12" x="466" y="266" width="30" height="16" rx="2"/>
+          </g>
+          <rect x="32" y="110" width="376" height="10" rx="2" fill="#3A4A80"/>
+          <rect x="40" y="118" width="360" height="222" fill="#2E3D70"/>
+          <rect x="62" y="138" width="314" height="186" fill="url(#f-wm)"/>
+          <g fill="#F5CF7E">
+            <rect class="on l1" x="62" y="138" width="34" height="26" rx="3"/>
+            <rect class="on l8" x="174" y="138" width="34" height="26" rx="3"/>
+            <rect class="on l4" x="342" y="138" width="34" height="26" rx="3"/>
+            <rect class="on l11" x="230" y="178" width="34" height="26" rx="3"/>
+            <rect class="on l6" x="286" y="178" width="34" height="26" rx="3"/>
+            <rect class="on l3" x="286" y="218" width="34" height="26" rx="3"/>
+            <rect class="on l9" x="342" y="218" width="34" height="26" rx="3"/>
+            <rect class="on l5" x="62" y="258" width="34" height="26" rx="3"/>
+            <rect class="on l12" x="174" y="258" width="34" height="26" rx="3"/>
+            <rect class="on l7" x="342" y="258" width="34" height="26" rx="3"/>
+            <rect class="on l10" x="118" y="298" width="34" height="26" rx="3"/>
+            <rect class="on l8" x="286" y="298" width="34" height="26" rx="3"/>
+            <rect class="on l1" x="242" y="276" width="10" height="6" rx="1"/>
+          </g>
+          <rect x="216" y="286" width="62" height="6" rx="1" fill="#3A4A80"/>
+          <rect x="224" y="292" width="46" height="48" fill="#18213F"/>
+          <rect class="halo" x="110" y="211" width="50" height="40" rx="6" fill="#FFC95E" opacity=".55" filter="url(#f-glow)"/>
+          <rect class="on ours" x="118" y="218" width="34" height="26" rx="3" fill="#FFBE4D"/>
+          <rect x="134" y="218" width="2" height="26" fill="#2E3D70"/>
+          <rect x="114" y="244" width="42" height="3" rx="1.5" fill="#3A4A80"/>
+        </svg>
+      </div>
+      <div class="hero__ground" aria-hidden="true"></div>
       <div class="hero__text">
-        <h1>Женщина женщине — дом</h1>
+        <h1><span class="ln"><span>Женщина</span></span> <span class="ln"><span>женщине — дом</span></span></h1>
         <p class="lead">«Наше окошко» — взаимопомощь, в которой женщины по всей России помогают друг другу. Одна рассказывает, что ей нужно, а другая покупает это и отправляет ей в пункт выдачи или помогает делом.</p>
-        <p class="cta"><a class="btn" href="#" rel="noopener noreferrer">Мне нужна помощь</a> <a class="btn" href="#" rel="noopener noreferrer">Хочу помочь</a></p>
+        <p class="cta"><a class="btn btn--lit" href="#" rel="noopener noreferrer">Мне нужна помощь</a> <a class="btn btn--light" href="#" rel="noopener noreferrer">Хочу помочь</a></p>
         <p class="cta-note">Откроется бот в Telegram.</p>
       </div>
       <ul class="facts" role="list">
@@ -62,37 +106,39 @@
     <div class="wrap">
       <h2>Как это работает</h2>
       <div class="paths">
-        <div class="path path--need">
+        <div class="path path--need rv">
           <h3>Если помощь нужна вам</h3>
           <ol class="steps" role="list">
             <li><strong>Расскажите, что нужно.</strong> Бот задаст шесть вопросов и попросит записать кружок, короткое видео со словом, которое он назовёт. Так модератор увидит, что пишет живой человек, а потом удалит видео. Паспорт и адрес не нужны.</li>
             <li><strong>Заявку увидят помощницы.</strong> Модератор проверит её и опубликует в канале без вашего имени и контактов. Когда помощница откликнется, бот спросит, согласны ли вы. Без вашего «да» ничего не произойдёт.</li>
             <li><strong>Заберите заказ.</strong> Помощница отправит нужное в пункт выдачи, который вы выбрали, а бот пришлёт код для получения. Встречаться ни с кем не нужно.</li>
           </ol>
-          <p class="cta"><a class="btn" href="#" rel="noopener noreferrer">Мне нужна помощь</a></p>
+          <p class="cta"><a class="btn btn--sky" href="#" rel="noopener noreferrer">Мне нужна помощь</a></p>
         </div>
-        <div class="path path--help">
+        <div class="path path--help rv">
           <h3>Если вы хотите помочь</h3>
           <ol class="steps" role="list">
             <li><strong>Заполните анкету.</strong> Это пять минут и один кружок. Помогать у нас могут только женщины, и каждую проверяет модератор.</li>
             <li><strong>Выберите заявку.</strong> Все заявки есть в канале и в боте. Если в заявке несколько вещей, можно взять одну.</li>
             <li><strong>Закажите в пункт выдачи, который указала участница.</strong> Это можно сделать из любого города. Код для получения пришлите боту, модератор передаст его участнице. Когда она заберёт заказ, на карточке в канале появится «Закрыто».</li>
           </ol>
-          <p class="cta"><a class="btn" href="#" rel="noopener noreferrer">Хочу помочь</a></p>
+          <p class="cta"><a class="btn btn--sky" href="#" rel="noopener noreferrer">Хочу помочь</a></p>
         </div>
       </div>
-      <p class="note">Встречаться лично и помогать дома может только помощница из того же города, которая прошла более строгую проверку. Как мы проверяем, написано в разделе <a href="#bezopasnost">«Безопасность»</a>.</p>
+      <p class="note rv">Встречаться лично и помогать дома может только помощница из того же города, которая прошла более строгую проверку. Как мы проверяем, написано в разделе <a href="#bezopasnost">«Безопасность»</a>.</p>
     </div>
   </section>
 
   <section class="block block--pomoshch" id="pomoshch">
     <div class="wrap">
-      <h2>Чем помогаем</h2>
-      <p class="lead">Попросить может любая женщина с 18 лет, которой сейчас трудно: с детьми и без, беременная, пожилая, из любого города России. Справок мы не просим, доказывать ничего не нужно.</p>
+      <div class="block__head">
+        <h2>Чем помогаем</h2>
+        <p class="lead">Попросить может любая женщина с 18 лет, которой сейчас трудно: с детьми и без, беременная, пожилая, из любого города России. Справок мы не просим, доказывать ничего не нужно.</p>
+      </div>
       <div class="cols">
-        <div class="col">
+        <div class="col col--yes rv">
           <h3>Что можно попросить и предложить</h3>
-          <ul>
+          <ul class="ticks" role="list">
             <li>продукты, бытовую химию, детские товары и вещи;</li>
             <li>готовую еду;</li>
             <li>встречу из роддома;</li>
@@ -100,25 +146,27 @@
             <li>консультацию юристки или психолога с подтверждённым образованием.</li>
           </ul>
         </div>
-        <div class="col">
+        <div class="col col--no rv">
           <h3>Чего здесь не просят и не предлагают</h3>
           <p>Деньги и займы, жильё, работу и подработку, присмотр за детьми, лекарства, алкоголь.</p>
         </div>
       </div>
-      <p class="note">Просите о чём-то одном и конкретном. Новую заявку можно подать через две недели после того, как закроется предыдущая.</p>
+      <p class="note rv">Просите о чём-то одном и конкретном. Новую заявку можно подать через две недели после того, как закроется предыдущая.</p>
     </div>
   </section>
 
   <section class="block block--dengi" id="dengi">
     <div class="wrap">
-      <h2>Мы никогда не собираем деньги</h2>
-      <p>Ни на заявки, ни на проект. У нас нет счёта и карты. Помощница сама покупает нужное и отправляет в пункт выдачи, мы не видим ни чеков, ни сумм. Если хотите помочь, станьте помощницей и купите что-нибудь из заявки сами.</p>
-      <p class="alert">Если от нашего имени просят перевести деньги, оплатить доставку или перейти по ссылке «для получения посылки», это мошенники. Ничего не переводите и нажмите в боте «Пожаловаться».</p>
+      <div class="plate">
+        <h2>Мы никогда не собираем деньги</h2>
+        <p>Ни на заявки, ни на проект. У нас нет счёта и карты. Помощница сама покупает нужное и отправляет в пункт выдачи, мы не видим ни чеков, ни сумм. Если хотите помочь, станьте помощницей и купите что-нибудь из заявки сами.</p>
+        <p class="alert"><svg class="alert__icon" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true" focusable="false"><path d="M13 3 24 22H2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 10v6M13 18.6v.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Если от нашего имени просят перевести деньги, оплатить доставку или перейти по ссылке «для получения посылки», это мошенники. Ничего не переводите и нажмите в боте «Пожаловаться».</span></p>
+      </div>
     </div>
   </section>
 
   <section class="block block--bezopasnost" id="bezopasnost">
-    <div class="wrap">
+    <div class="wrap split">
       <h2>Безопасность</h2>
       <ul class="principles" role="list">
         <li>В канале нет имён, адресов и контактов. Подробности, по которым вас могут узнать знакомые, модератор из заявки убирает.</li>
@@ -127,7 +175,7 @@
         <li>Модераторы пишут только через бота. Если «модератор» написал вам в личные сообщения, это мошенник.</li>
         <li>Мы не просим паспорт, фамилию, телефон, фото банковской карты и коды из СМС. Единственный код, который нужен, — код получения заказа, и помощница отправляет его только боту.</li>
       </ul>
-      <div class="table-wrap">
+      <div class="table-wrap rv">
         <table class="levels">
           <caption>Как мы проверяем помощниц</caption>
           <thead>
@@ -140,109 +188,111 @@
           </tbody>
         </table>
       </div>
-      <h3>Если встречаетесь лично</h3>
-      <ol class="meet">
-        <li>Встречайтесь днём в людном месте, например у пункта выдачи или в торговом центре. Не дома, не в машине и не во дворе.</li>
-        <li>Скажите близким, куда идёте и когда вернётесь.</li>
-        <li>Не оставляйте ребёнка с человеком, которого видите впервые.</li>
-        <li>Попросите помощницу назвать код встречи. Бот подтвердит, что это она.</li>
-        <li>Если что-то смущает, уходите. Объяснять ничего не нужно.</li>
-      </ol>
-      <p class="more"><a href="pravila/">Все правила</a></p>
-      <p class="alert alert--sos">Если вам или ребёнку угрожает опасность, звоните 112.</p>
+      <div class="meet-box rv">
+        <h3>Если встречаетесь лично</h3>
+        <ol class="meet" role="list">
+          <li>Встречайтесь днём в людном месте, например у пункта выдачи или в торговом центре. Не дома, не в машине и не во дворе.</li>
+          <li>Скажите близким, куда идёте и когда вернётесь.</li>
+          <li>Не оставляйте ребёнка с человеком, которого видите впервые.</li>
+          <li>Попросите помощницу назвать код встречи. Бот подтвердит, что это она.</li>
+          <li>Если что-то смущает, уходите. Объяснять ничего не нужно.</li>
+        </ol>
+        <p class="more"><a href="pravila/">Все правила<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false"><path d="M1 7h17M12 1.5 18 7l-6 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+      <p class="alert alert--sos"><svg class="alert__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6.6 3.2h3l1.6 4.4-2.1 1.5a12 12 0 0 0 5.8 5.8l1.5-2.1 4.4 1.6v3c0 1-.8 1.8-1.8 1.8A16.6 16.6 0 0 1 4.8 5c0-1 .8-1.8 1.8-1.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Если вам или ребёнку угрожает опасность, звоните 112.</span></p>
     </div>
   </section>
 
   <section class="block block--adresa" id="adresa">
-    <div class="wrap">
+    <div class="wrap split">
       <h2>Наши настоящие адреса</h2>
       <ul class="addresses" role="list">
-        <li>Бот: <span class="ph">@[бот]</span></li>
-        <li>Канал: <span class="ph">@[канал]</span></li>
-        <li>Сайт: <span class="ph">[сайт]</span></li>
-        <li>Почта: <span class="ph">[почта]</span></li>
+        <li class="rv"><span class="k">Бот:</span> <span class="ph">@[бот]</span></li>
+        <li class="rv"><span class="k">Канал:</span> <span class="ph">@[канал]</span></li>
+        <li class="rv"><span class="k">Сайт:</span> <span class="ph">[сайт]</span></li>
+        <li class="rv"><span class="k">Почта:</span> <span class="ph">[почта]</span></li>
       </ul>
       <p>Других ботов, каналов и сайтов у нас нет. Сверяйте адрес буква в букву: мошенники делают похожие, с одной лишней буквой или цифрой. Участницам и помощницам мы пишем только через бота, не звоним и денег не просим.</p>
     </div>
   </section>
 
   <section class="block block--voprosy" id="voprosy">
-    <div class="wrap">
+    <div class="wrap split">
       <h2>Вопросы и ответы</h2>
-      <div class="faq-group">
+      <div class="faq-group rv">
         <h3>Если помощь нужна вам</h3>
         <details class="faq" id="v11">
-          <summary>Мне угрожают или нужно убежище.</summary>
+          <summary>Мне угрожают или нужно убежище.<span class="pm" aria-hidden="true"></span></summary>
           <p>Если вам или ребёнку угрожает опасность, звоните 112. Мы волонтёры и не можем приютить или защитить, но напишите боту: модератор подскажет, куда обратиться.</p>
         </details>
         <details class="faq" id="v27">
-          <summary>Что останется в моём телефоне?</summary>
+          <summary>Что останется в моём телефоне?<span class="pm" aria-hidden="true"></span></summary>
           <p>Переписка с ботом хранится в вашем Telegram, как любой чат. Её можно удалить в любой момент: заявка от этого не пропадёт, и бот напишет, когда будет что-то новое. Если кто-то может посмотреть ваш телефон, удаляйте чат после разговора, поставьте на Telegram код-пароль (Настройки → Конфиденциальность → Код-пароль) и выключите показ текста сообщений в уведомлениях.</p>
         </details>
         <details class="faq" id="v3">
-          <summary>Это правда бесплатно? Что я буду должна?</summary>
+          <summary>Это правда бесплатно? Что я буду должна?<span class="pm" aria-hidden="true"></span></summary>
           <p>Да, бесплатно. Вы ничего не платите и ничего не должны. Если у вас просят заплатить «за доставку», оставить отзыв, прислать фото или что-то сделать в ответ, нажмите в боте «Пожаловаться».</p>
         </details>
         <details class="faq" id="v4">
-          <summary>Меня узнают по заявке?</summary>
+          <summary>Меня узнают по заявке?<span class="pm" aria-hidden="true"></span></summary>
           <p>Скорее всего, нет. В канале будут только город, пара слов о вас, список нужного и срок. Район появится, только если вы не против. Подробности, по которым вас могли бы узнать знакомые, модератор уберёт.</p>
         </details>
         <details class="faq" id="v5">
-          <summary>Зачем записывать видео?</summary>
+          <summary>Зачем записывать видео?<span class="pm" aria-hidden="true"></span></summary>
           <p>Чтобы модератор видел, что заявку пишет живая женщина, а не мошенница. В кружке вы называете слово, которое назовёт бот. Лицо можно не показывать, главное, чтобы было слышно слово. Модератор смотрит видео и удаляет его, как только решит, что делать с заявкой. С документами видео не сверяют, в базу оно не попадает.</p>
         </details>
         <details class="faq" id="v26">
-          <summary>Сколько ждать проверки?</summary>
+          <summary>Сколько ждать проверки?<span class="pm" aria-hidden="true"></span></summary>
           <p>Модераторы — волонтёры, поэтому проверка может занять несколько дней. Когда заявку проверят, бот напишет. Если она не подойдёт, бот тоже скажет об этом.</p>
         </details>
         <details class="faq" id="v9">
-          <summary>Можно попросить ещё раз?</summary>
+          <summary>Можно попросить ещё раз?<span class="pm" aria-hidden="true"></span></summary>
           <p>Да. Новую заявку можно подать через две недели после того, как закроется предыдущая: так помощь достанется и другим. Ориентир для одной заявки — до 5 000 ₽ за всё вместе.</p>
         </details>
         <details class="faq" id="v24">
-          <summary>А если мою заявку никто не возьмёт?</summary>
+          <summary>А если мою заявку никто не возьмёт?<span class="pm" aria-hidden="true"></span></summary>
           <p>Через неделю мы ещё раз покажем её в подборке в канале. Если за 30 дней помощница не нашлась, заявку снимут. Обещать, что помогут каждой, мы не можем.</p>
         </details>
         <details class="faq" id="v8">
-          <summary>Я живу в маленьком городе. Мне помогут?</summary>
+          <summary>Я живу в маленьком городе. Мне помогут?<span class="pm" aria-hidden="true"></span></summary>
           <p>Заявку можно подать из любого города, а заказ в пункт выдачи помощница сделает откуда угодно. Если рядом нет ни одного пункта выдачи, напишите об этом в заявке, и мы подумаем вместе. Встретиться лично получится, если в вашем городе уже есть помощницы.</p>
         </details>
         <details class="faq" id="v10">
-          <summary>У меня нет Telegram или он не открывается.</summary>
+          <summary>У меня нет Telegram или он не открывается.<span class="pm" aria-hidden="true"></span></summary>
           <p>Заявки принимает только бот в Telegram. Попросите знакомую женщину, у которой он есть, заполнить анкету вместе с вами. Если вам помогает фонд или кризисный центр, с анкетой поможет сотрудница.</p>
         </details>
       </div>
-      <div class="faq-group">
+      <div class="faq-group rv">
         <h3>Если вы хотите помочь</h3>
         <details class="faq" id="v13">
-          <summary>Сколько это стоит и сколько займёт времени?</summary>
+          <summary>Сколько это стоит и сколько займёт времени?<span class="pm" aria-hidden="true"></span></summary>
           <p>Столько, сколько решите сами. Можно взять что-то одно из заявки, например упаковку подгузников. Анкета займёт пять минут, заказ в пункт выдачи ещё минут десять.</p>
         </details>
         <details class="faq" id="v17">
-          <summary>Как понять, что заявка настоящая?</summary>
+          <summary>Как понять, что заявка настоящая?<span class="pm" aria-hidden="true"></span></summary>
           <p>Модератор читает анкету, смотрит кружок и, если нужно, задаёт вопросы. Заявки о деньгах, о дорогих вещах и заявки, где на помощницу давят и торопят, мы не публикуем. Полной гарантии нет, но каждую заявку читает человек.</p>
         </details>
         <details class="faq" id="v15">
-          <summary>Почему помогают только женщины? Может ли помочь мужчина?</summary>
+          <summary>Почему помогают только женщины? Может ли помочь мужчина?<span class="pm" aria-hidden="true"></span></summary>
           <p>Иногда помощница приходит к участнице домой или встречает её из роддома. В такие минуты спокойнее, когда рядом женщина. Мужчина может рассказать о нас знакомым, это тоже помощь.</p>
         </details>
       </div>
-      <div class="faq-group">
+      <div class="faq-group rv">
         <h3>Общие вопросы</h3>
         <details class="faq" id="v19">
-          <summary>Мне написал «модератор» в личные сообщения. Это вы?</summary>
+          <summary>Мне написал «модератор» в личные сообщения. Это вы?<span class="pm" aria-hidden="true"></span></summary>
           <p>Нет. Модераторы пишут только через бота <span class="ph">@[бот]</span>. Не отвечайте, не переходите по ссылкам, никому не называйте коды и нажмите в боте «Пожаловаться».</p>
         </details>
         <details class="faq" id="v23">
-          <summary>У меня просят денег или обманывают. Что делать?</summary>
+          <summary>У меня просят денег или обманывают. Что делать?<span class="pm" aria-hidden="true"></span></summary>
           <p>Откажитесь и нажмите в боте «Пожаловаться». За просьбу о деньгах или обман мы блокируем навсегда и предупреждаем остальных, не называя имён.</p>
         </details>
         <details class="faq" id="v20">
-          <summary>Какие мои данные вы храните и как их удалить?</summary>
+          <summary>Какие мои данные вы храните и как их удалить?<span class="pm" aria-hidden="true"></span></summary>
           <p>Аккаунт в Telegram, город и район, текст заявки, срок и адрес пункта выдачи, отметки о проверке, историю заявки и жалобы, если они были. Фамилию, домашний адрес, телефон и документы мы в анкете не просим. Текст заявки и адрес пункта выдачи удаляем через 90 дней после закрытия. Удалить свои данные можно в любой момент кнопкой «Удалить мои данные» в боте. Полный список — в <a href="politika/">политике обработки данных</a>.</p>
         </details>
         <details class="faq" id="v22">
-          <summary>Можно рассказать о вас в соцсетях или в чате?</summary>
+          <summary>Можно рассказать о вас в соцсетях или в чате?<span class="pm" aria-hidden="true"></span></summary>
           <p>Да, спасибо. Лучше всего поделиться ссылкой на этот сайт: здесь настоящие адреса бота и канала. Только не пересказывайте чужие заявки с подробностями и не публикуйте фото участниц.</p>
         </details>
       </div>
@@ -251,14 +301,16 @@
 
   <section class="block block--fondam" id="fondam">
     <div class="wrap">
-      <h2>Фондам и кризисным центрам</h2>
-      <p>Женщины, с которыми вы работаете, могут попросить у нас вещи, продукты или помощь делом. Проверенная помощница закажет нужное в удобный им пункт выдачи. Анкету в боте можно заполнить вместе с женщиной. Учтите, что это не срочная помощь: заявку сначала проверяют, и помощница находится не сразу.</p>
-      <p>Пожертвований мы не принимаем. Правила и то, как мы обращаемся с данными, есть в документах внизу страницы. Вопросы присылайте на <span class="ph">[почта]</span>.</p>
+      <div class="card-sand rv">
+        <h2>Фондам и кризисным центрам</h2>
+        <p>Женщины, с которыми вы работаете, могут попросить у нас вещи, продукты или помощь делом. Проверенная помощница закажет нужное в удобный им пункт выдачи. Анкету в боте можно заполнить вместе с женщиной. Учтите, что это не срочная помощь: заявку сначала проверяют, и помощница находится не сразу.</p>
+        <p>Пожертвований мы не принимаем. Правила и то, как мы обращаемся с данными, есть в документах внизу страницы. Вопросы присылайте на <span class="ph">[почта]</span>.</p>
+      </div>
     </div>
   </section>
 
   <section class="block block--kto-my" id="kto-my">
-    <div class="wrap">
+    <div class="wrap split">
       <h2>Кто мы</h2>
       <p>Многим женщинам сейчас нужна небольшая помощь: продукты, детские ботинки, стрижка. А другие готовы помочь, если знают, кому и чем, и уверены, что это не обман. Мы помогаем им найти друг друга.</p>
 
@@ -267,13 +319,13 @@
   </section>
 
   <section class="block block--kontakty" id="kontakty">
-    <div class="wrap">
+    <div class="wrap split">
       <h2>Контакты</h2>
       <ul class="contacts" role="list">
         <li>По заявкам пишите только боту <span class="ph">@[бот]</span>, так безопаснее.</li>
         <li>Фонды, журналисты и все, у кого есть вопросы о проекте, пишите на <span class="ph">[почта]</span>.</li>
       </ul>
-      <p class="alert alert--sos">Если вам или ребёнку угрожает опасность, звоните 112.</p>
+      <p class="alert alert--sos"><svg class="alert__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6.6 3.2h3l1.6 4.4-2.1 1.5a12 12 0 0 0 5.8 5.8l1.5-2.1 4.4 1.6v3c0 1-.8 1.8-1.8 1.8A16.6 16.6 0 0 1 4.8 5c0-1 .8-1.8 1.8-1.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Если вам или ребёнку угрожает опасность, звоните 112.</span></p>
      
     </div>
   </section>
@@ -281,8 +333,11 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">
-    <p>«Наше окошко» — волонтёрская инициатива. Денег не собираем.</p>
+  <div class="wrap site-footer__in">
+    <div class="site-footer__about">
+      <svg class="mark" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true" focusable="false"><path d="M13.5 43V7.5H28"/><path d="M34.5 5V40.5H20"/><rect class="lit" x="20" y="14" width="8" height="20" fill="currentColor" stroke="none"/></svg>
+      <p>«Наше окошко» — волонтёрская инициатива. Денег не собираем.</p>
+    </div>
     <ul class="footer-links" role="list">
       <li><a href="pravila/">Правила</a></li>
       <li><a href="soglasie/">Согласие на обработку данных</a></li>
@@ -292,7 +347,7 @@
       <li>Бот: <span class="ph">@[бот]</span></li>
       <li>Канал: <span class="ph">@[канал]</span></li>
     </ul>
-    <p>Сайт не использует cookies и счётчики.</p>
+    <p class="site-footer__note">Сайт не использует cookies и счётчики.</p>
   </div>
 </footer>
 </body>
