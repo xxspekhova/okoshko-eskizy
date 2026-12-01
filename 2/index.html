@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наше окошко: женщины помогают друг другу без денег</title>
+<meta name="description" content="Попросите о помощи или помогите сами: продукты, вещи, встреча из роддома, помощь делом. Каждую заявку проверяет модератор. Денег мы не собираем.">
+<style>
+:root {
+--sky: #1F2B50;        
+--sky-2: #2A3866;      
+--bld: #2E3D70;        
+--bld-2: #26345F;      
+--win: #18213F;        
+--lit: #F5CF7E;        
+--ours: #FFBE4D;       
+--paper: #FBF6EE;      
+--sand: #F3E9D8;       
+--card: #FFFFFF;
+--ink: #1D2340;        
+--ink-2: #4A5070;      
+--line: #E2D6C1;
+--on-sky: #FFFFFF;
+--on-sky-2: #CBD3EB;
+--ease: cubic-bezier(.2, .7, .2, 1);
+--gut: clamp(16px, 5vw, 40px);
+--r: 28px;
+color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+margin: 0; background: var(--paper); color: var(--ink);
+font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+overflow-x: clip;
+}
+h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+p { margin: 0; }
+a { color: inherit; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--gut); }
+:where(ul[role="list"], ol[role="list"]) { list-style: none; margin: 0; padding: 0; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+.dark :focus-visible { outline-color: var(--lit); }
+.btn {
+display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+min-height: 52px; padding: 13px 26px; border-radius: 999px;
+font: inherit; font-weight: 650; text-decoration: none; text-align: center; line-height: 1.2;
+transition: transform .3s var(--ease), background-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px) scale(.98); transition-duration: .1s; }
+.btn--lit { background: var(--lit); color: var(--ink); box-shadow: 0 0 0 0 rgba(255, 190, 77, 0); }
+.btn--lit:hover { background: #FFD98F; box-shadow: 0 10px 28px -10px rgba(255, 190, 77, .7); }
+.btn--light { background: #F4F1EA; color: var(--ink); }
+.btn--light:hover { background: #fff; }
+.btn--sky { background: var(--sky); color: #fff; }
+.btn--sky:hover { background: #2A3A6B; box-shadow: 0 10px 26px -12px rgba(31, 43, 80, .6); }
+.cta { display: grid; gap: 10px; }
+.hero {
+background: var(--sky); color: var(--on-sky);
+border-radius: 0 0 36px 36px; position: relative;
+}
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; text-decoration: none; letter-spacing: -.01em; }
+.mark { flex: none; }
+.mark .lit { fill: var(--lit); }
+.nav, .nav-btn { display: none !important; }
+.nav a, .menu a:not(.btn) {
+color: var(--on-sky-2); text-decoration: none; font-size: 16px;
+background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+transition: background-size .45s var(--ease), color .3s;
+padding: 10px 0;
+}
+.nav a:hover, .menu a:not(.btn):hover { color: #fff; background-size: 100% 1.5px; }
+.top .btn { min-height: 44px; padding: 10px 20px; font-size: 16px; }
+.menu { position: relative; }
+.menu summary {
+list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px;
+min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .35);
+font-size: 16px; font-weight: 600; color: #fff;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary svg { transition: transform .35s var(--ease); }
+.menu[open] summary { background: rgba(255, 255, 255, .1); }
+.menu__panel {
+position: absolute; right: 0; top: calc(100% + 8px); z-index: 5; width: min(290px, calc(100vw - 2 * var(--gut)));
+background: var(--sky-2); border-radius: 20px; padding: 10px 20px 20px;
+display: grid; gap: 2px; box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .45);
+}
+.menu__panel a:not(.btn) { display: block; padding: 12px 0; font-size: 17px; }
+.menu__panel .btn { margin-top: 10px; min-height: 48px; }
+.stage { display: grid; grid-template-areas: "art" "ground" "text" "facts"; }
+.art { grid-area: art; margin: 8px 0 0; }
+.facade { display: block; width: 100%; height: auto; }
+.ground { grid-area: ground; height: 1.5px; background: rgba(255, 255, 255, .32); transform-origin: left; margin: 0 calc(-1 * var(--gut)); }
+.text { grid-area: text; padding-top: 22px; container-type: inline-size; }
+.text h1 { font-size: clamp(36px, 10.6vw, 64px); font-size: min(74px, 12.4cqi); font-weight: 750; letter-spacing: -.03em; line-height: 1.02; }
+.ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.ln > span { display: block; white-space: nowrap; }
+.lead { margin-top: 16px; color: #E4E8F5; }
+.text .cta { margin-top: 22px; }
+.cta-note { margin-top: 12px; color: var(--on-sky-2); font-size: 16px; }
+.facts { grid-area: facts; margin: 30px 0 0; padding: 0 0 36px; display: grid; gap: 18px; }
+.facts li { color: var(--on-sky-2); padding-left: 26px; position: relative; }
+.facts li::before {
+content: ""; position: absolute; left: 0; top: .42em; width: 12px; height: 12px; border-radius: 3px; background: var(--lit);
+}
+.facts strong { color: #fff; }
+.block { padding: 64px 0 0; }
+.block h2 { font-size: clamp(30px, 7.4vw, 50px); font-weight: 750; }
+.h2m { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.h2m > span { display: block; }
+.paths { margin-top: 28px; display: grid; gap: 16px; }
+.path {
+border-radius: var(--r); padding: 26px 20px 22px; background: var(--card); border: 1px solid #EDE3D2;
+transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.path--help { background: var(--sand); border-color: transparent; }
+.path:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -20px rgba(31, 43, 80, .32); }
+.path h3 { font-size: 24px; font-weight: 700; }
+.steps { margin: 22px 0 0; padding: 0; list-style: none; counter-reset: s; position: relative; }
+.steps::before {
+content: ""; position: absolute; left: 18px; top: 22px; bottom: 30px; width: 2px; border-radius: 2px;
+background: var(--line); transform-origin: top;
+}
+.path--help .steps::before { background: #DCC9A8; }
+.steps li { counter-increment: s; position: relative; padding-left: 50px; margin-bottom: 18px; }
+.steps li::before {
+content: counter(s); position: absolute; left: 0; top: -4px; width: 38px; height: 38px; border-radius: 50%;
+display: grid; place-items: center; font-weight: 700; font-size: 17px;
+background: var(--sky); color: #fff;
+}
+.path--help .steps li::before { background: var(--lit); color: var(--ink); }
+.steps strong { display: block; margin-bottom: 2px; }
+.path .cta { margin-top: 6px; }
+.note { margin-top: 22px; color: var(--ink-2); max-width: 46em; }
+.note a { color: var(--ink); text-underline-offset: 3px; }
+.plate {
+background: var(--sky); color: #fff; border-radius: var(--r); padding: 34px 22px 24px; position: relative; overflow: hidden;
+}
+.plate p { margin-top: 16px; color: #DDE2F2; max-width: 40em; }
+.alert {
+display: flex; gap: 14px; align-items: flex-start; margin-top: 22px; padding: 18px; border-radius: 18px;
+background: var(--sky-2); color: #fff !important; font-weight: 600; max-width: none !important;
+}
+.alert svg { flex: none; margin-top: 2px; }
+.addr { margin-top: 26px !important; }
+.addr li { display: grid; gap: 2px; padding: 16px 0; position: relative; }
+.addr li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: var(--line); transform-origin: left; }
+.addr li:last-child::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--line); }
+.addr .k { color: var(--ink-2); font-size: 16px; }
+.addr a { font-size: clamp(21px, 5.6vw, 28px); font-weight: 700; letter-spacing: -.01em; text-decoration: none; overflow-wrap: anywhere;
+background: linear-gradient(var(--lit), var(--lit)) 0 92% / 0 .32em no-repeat; transition: background-size .5s var(--ease); }
+.addr a:hover { background-size: 100% .32em; }
+.adresa p { margin-top: 18px; color: var(--ink-2); max-width: 40em; }
+.faq-list { margin-top: 22px; border-top: 1.5px solid var(--line); }
+.faq { border-bottom: 1.5px solid var(--line); }
+.faq summary {
+list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+min-height: 64px; padding: 14px 0; font-weight: 650; font-size: 18px; line-height: 1.35;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { color: #34447A; }
+.pm { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #F0E6D4; position: relative; transition: background-color .3s, transform .4s var(--ease); }
+.pm::before, .pm::after { content: ""; position: absolute; left: 11px; right: 11px; top: 17px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .4s var(--ease); }
+.pm::after { transform: rotate(90deg); }
+.faq summary:hover .pm { background: var(--lit); }
+.faq[open] .pm { background: var(--lit); }
+.faq[open] .pm::after { transform: rotate(0deg); }
+.faq p { padding: 0 52px 22px 0; color: var(--ink-2); }
+.foot { margin-top: 72px; background: var(--sky); color: var(--on-sky-2); border-radius: 36px 36px 0 0; padding: 44px 0 40px; }
+.foot .brand { color: #fff; }
+.foot ul { margin-top: 22px; display: grid; gap: 12px; }
+.foot a { color: #fff; text-underline-offset: 3px; }
+.sos { margin-top: 22px; color: #fff; font-weight: 650; }
+@media (min-width: 760px) {
+body { font-size: 18px; }
+.menu { display: none; }
+.nav { display: flex !important; gap: 28px; }
+.nav-btn { display: inline-flex !important; }
+.top { min-height: 84px; }
+.stage {
+grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px;
+grid-template-areas: "text art" "ground ground" "facts facts"; align-items: end;
+}
+.text { padding: 48px 0 52px; }
+.lead { font-size: 19px; max-width: 30em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.art { height: auto; margin: 0; }
+.facade { height: auto; }
+.facade .moon { display: inline; }
+.ground { margin: 0; }
+.facts { grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 30px 0 52px; margin: 0; }
+.block { padding-top: 104px; }
+.paths { grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.path { padding: 38px 36px 34px; }
+.path h3 { font-size: 28px; }
+.steps li { padding-left: 58px; }
+.plate { padding: 56px 64px 52px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 56px; }
+.plate h2 { grid-column: 1 / -1; max-width: 13em; }
+.plate p { margin-top: 28px; }
+.plate .alert { margin-top: 28px; align-self: start; }
+.adresa .wrap, .voprosy .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); column-gap: 56px; }
+.adresa h2, .voprosy h2 { grid-row: 1 / span 3; }
+.addr { margin-top: 0 !important; }
+.faq-list { margin-top: 0; }
+.foot .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); column-gap: 56px; }
+.foot ul { margin-top: 0; }
+.foot .brand { align-self: start; grid-row: 1 / span 2; }
+.sos { grid-column: 2; }
+}
+@media (min-width: 1100px) {
+.stage { column-gap: 64px; }
+}
+@keyframes rise { from { opacity: 0; translate: 0 26px; } }
+@keyframes lineUp { from { transform: translateY(108%); } }
+@keyframes drawX { from { transform: scaleX(0); } }
+@keyframes drawY { from { transform: scaleY(0); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes on { from { fill: var(--win); } }
+@keyframes markOn { from { fill: rgba(255, 255, 255, .22); } }
+@keyframes breathe { from { opacity: .45; } to { opacity: .7; } }
+@keyframes open { from { clip-path: inset(7% 5% 7% 5% round var(--r)); } to { clip-path: inset(0 round var(--r)); } }
+@media (prefers-reduced-motion: no-preference) {
+html { scroll-behavior: smooth; }
+.facade { animation: fade .8s var(--ease) backwards; }
+.facade .on { animation: on .6s var(--ease) var(--d) backwards; }
+.facade .halo { animation: fade .9s var(--ease) 2.85s backwards, breathe 7s ease-in-out 3.75s infinite alternate; }
+.top .mark .lit { animation: markOn .6s var(--ease) 2.85s backwards; }
+.ground { animation: drawX .9s var(--ease) .1s backwards; }
+.text h1 .ln > span { animation: lineUp .85s var(--ease) backwards; }
+.text h1 .ln:nth-child(1) > span { animation-delay: .15s; }
+.text h1 .ln:nth-child(2) > span { animation-delay: .27s; }
+.text > p { animation: rise .8s var(--ease) backwards; }
+.text > p:nth-of-type(1) { animation-delay: .42s; }
+.text > p:nth-of-type(2) { animation-delay: .54s; }
+.text > p:nth-of-type(3) { animation-delay: .66s; }
+.facts li { animation: rise .8s var(--ease) backwards; }
+.facts li:nth-child(1) { animation-delay: .8s; }
+.facts li:nth-child(2) { animation-delay: .92s; }
+.facts li:nth-child(3) { animation-delay: 1.04s; }
+.menu[open] .menu__panel { animation: rise .4s var(--ease); }
+}
+@supports (animation-timeline: view()) {
+@media (prefers-reduced-motion: no-preference) {
+.block h2 { view-timeline: --h block; }
+.h2m > span { animation: lineUp linear both; animation-timeline: --h; animation-range: entry 0% cover 24%; }
+.rv { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 220px; }
+.rv.d1 { animation-range: entry 60px entry 300px; }
+.steps::before { animation: drawY linear both; animation-timeline: view(); animation-range: entry 20% cover 60%; }
+.addr li::before { animation: drawX linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+.plate { animation: open linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+}
+}
+@supports selector(::details-content) {
+@media (prefers-reduced-motion: no-preference) {
+:root { interpolate-size: allow-keywords; }
+.faq::details-content { block-size: 0; overflow: clip; opacity: 0;
+transition: block-size .45s var(--ease), opacity .35s ease, content-visibility .45s allow-discrete; }
+.faq[open]::details-content { block-size: auto; opacity: 1; }
+}
+}
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after { animation: none !important; transition: none !important; }
+.btn:hover, .btn:active, .path:hover { transform: none; }
+}
+@media print {
+*, *::before, *::after { animation: none !important; }
+.hero, .plate, .foot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<header class="hero dark" id="top">
+<div class="wrap">
+<div class="top">
+<a class="brand" href="#top">
+<svg class="mark" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true" focusable="false"><path d="M13.5 43V7.5H28"/><path d="M34.5 5V40.5H20"/><rect class="lit" x="20" y="14" width="8" height="20" fill="currentColor" stroke="none"/></svg>
+Наше окошко
+</a>
+<nav class="nav" aria-label="Разделы">
+<a href="#kak">Как это работает</a>
+<a href="#bezopasnost">Безопасность</a>
+<a href="#voprosy">Вопросы</a>
+</nav>
+<a class="btn btn--lit btn--small nav-btn" href="#" rel="noopener noreferrer">Открыть бота</a>
+<details class="menu">
+<summary><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2h16M1 7h16M1 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Меню</summary>
+<nav class="menu__panel" aria-label="Разделы">
+<a href="#kak">Как это работает</a>
+<a href="#bezopasnost">Безопасность</a>
+<a href="#voprosy">Вопросы</a>
+<a class="btn btn--lit btn--small" href="#" rel="noopener noreferrer">Открыть бота</a>
+</nav>
+</details>
+</div>
+<div class="stage">
+<div class="art">
+<svg class="facade" viewBox="0 0 560 340" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+<defs>
+<pattern id="wm" x="62" y="138" width="56" height="40" patternUnits="userSpaceOnUse"><rect width="34" height="26" rx="3" fill="#18213F"/></pattern>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+<pattern id="wt" x="414" y="56" width="52" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="16" rx="2" fill="#18213F"/></pattern>
+</defs>
+<g class="moon"><circle cx="232" cy="52" r="17" fill="#F1E3C2"/><circle cx="240" cy="46" r="15" fill="#1F2B50"/></g>
+<rect x="430" y="24" width="40" height="14" fill="#26345F"/>
+<rect x="392" y="36" width="128" height="304" fill="#26345F"/>
+<rect x="414" y="56" width="82" height="256" fill="url(#wt)"/>
+<g fill="#F5CF7E">
+<rect class="on" style="--d:1.15s" x="414" y="86" width="30" height="16" rx="2"/>
+<rect class="on" style="--d:2.05s" x="466" y="146" width="30" height="16" rx="2"/>
+<rect class="on" style="--d:.7s" x="414" y="206" width="30" height="16" rx="2"/>
+<rect class="on" style="--d:2.45s" x="466" y="266" width="30" height="16" rx="2"/>
+</g>
+<rect x="32" y="110" width="376" height="10" rx="2" fill="#3A4A80"/>
+<rect x="40" y="118" width="360" height="222" fill="#2E3D70"/>
+<rect x="62" y="138" width="314" height="186" fill="url(#wm)"/>
+<g fill="#F5CF7E">
+<rect class="on" style="--d:.55s" x="62" y="138" width="34" height="26" rx="3"/>
+<rect class="on" style="--d:1.6s" x="174" y="138" width="34" height="26" rx="3"/>
+<rect class="on" style="--d:.95s" x="342" y="138" width="34" height="26" rx="3"/>
+<rect class="on" style="--d:2.25s" x="230" y="178" width="34" height="26" rx="3"/>
+<rect class="on" style="--d:1.35s" x="286" y="178" width="34" height="26" rx="3"/>
+<rect class="on" style="--d:.8s" x="286" y="218" width="34" height="26" rx="3"/>
+<rect class="on" style="--d:1.9s" x="342" y="218" width="34" height="26" rx="3"/>
+<rect class="on" style="--d:1.05s" x="62" y="258" width="34" height="26" rx="3"/>
+<rect class="on" style="--d:2.4s" x="174" y="258" width="34" height="26" rx="3"/>
+<rect class="on" style="--d:1.5s" x="342" y="258" width="34" height="26" rx="3"/>
+<rect class="on" style="--d:2.1s" x="118" y="298" width="34" height="26" rx="3"/>
+<rect class="on" style="--d:1.75s" x="286" y="298" width="34" height="26" rx="3"/>
+<rect class="on" style="--d:.6s" x="242" y="276" width="10" height="6" rx="1"/>
+</g>
+<rect x="216" y="286" width="62" height="6" rx="1" fill="#3A4A80"/>
+<rect x="224" y="292" width="46" height="48" fill="#18213F"/>
+<rect class="halo" x="110" y="211" width="50" height="40" rx="6" fill="#FFC95E" opacity=".55" filter="url(#glow)"/>
+<rect class="on" style="--d:2.85s" x="118" y="218" width="34" height="26" rx="3" fill="#FFBE4D"/>
+<rect x="134" y="218" width="2" height="26" fill="#2E3D70"/>
+<rect x="114" y="244" width="42" height="3" rx="1.5" fill="#3A4A80"/>
+</svg>
+</div>
+<div class="ground" aria-hidden="true"></div>
+<div class="text">
+<h1><span class="ln"><span>Женщина</span></span><span class="ln"><span>женщине&nbsp;— дом</span></span></h1>
+<p class="lead">«Наше окошко» работает по всей России. Одна женщина пишет боту, что ей нужно, другая покупает это и отправляет в&nbsp;пункт выдачи рядом с ней. Модератор проверяет обеих.</p>
+<p class="cta"><a class="btn btn--lit" href="#" rel="noopener noreferrer">Мне нужна помощь</a><a class="btn btn--light" href="#" rel="noopener noreferrer">Хочу помочь</a></p>
+<p class="cta-note">Откроется бот в Telegram. Денег мы не собираем и не передаём.</p>
+</div>
+<ul class="facts" role="list">
+<li><strong>Бесплатно.</strong> Вы ничего не платите и ничего не должны взамен.</li>
+<li><strong>Ваше имя не публикуем.</strong> В канале будут только город, пара слов о семье и список нужного.</li>
+<li><strong>Всех проверяем.</strong> Модератор читает каждую заявку и проверяет каждую помощницу.</li>
+</ul>
+</div>
+</div>
+</header>
+<main>
+<section class="block" id="kak">
+<div class="wrap">
+<h2><span class="h2m"><span>Как это работает</span></span></h2>
+<div class="paths">
+<div class="path rv">
+<h3>Если помощь нужна вам</h3>
+<ol class="steps">
+<li class="rv"><strong>Расскажите, что нужно.</strong> Бот задаст шесть вопросов и попросит записать короткое видеосообщение: так мы видим, что пишет живой человек. Паспорт и адрес не нужны.</li>
+<li class="rv"><strong>Модератор проверит заявку и опубликует её в канале.</strong> Без имени и контактов.</li>
+<li class="rv"><strong>Помощница отправит нужное в пункт выдачи рядом с вами.</strong> Код для получения придёт в бот. Встречаться ни с кем не придётся, если вы сами этого не захотите.</li>
+</ol>
+<p class="cta"><a class="btn btn--sky" href="#" rel="noopener noreferrer">Мне нужна помощь</a></p>
+</div>
+<div class="path path--help rv d1">
+<h3>Если вы хотите помочь</h3>
+<ol class="steps">
+<li class="rv d1"><strong>Заполните анкету.</strong> Это пять минут и одно видеосообщение. Помощницы у нас только женщины, и каждую мы проверяем.</li>
+<li class="rv d1"><strong>Выберите заявку.</strong> Заявки есть в канале и в боте. Закрывать весь список не обязательно, можно взять одну строку.</li>
+<li class="rv d1"><strong>Закажите нужное в пункт выдачи.</strong> Из любого города. Имя и телефон участницы вам не понадобятся: код для получения ей передаст модератор.</li>
+</ol>
+<p class="cta"><a class="btn btn--sky" href="#" rel="noopener noreferrer">Хочу помочь</a></p>
+</div>
+</div>
+<p class="note rv">Встречаться лично и помогать дома могут только помощницы, которые прошли дополнительную проверку. Подробнее в разделе <a href="#bezopasnost">«Безопасность»</a>.</p>
+</div>
+</section>
+<div id="bezopasnost">
+<section class="block dengi" id="dengi">
+<div class="wrap">
+<div class="plate dark">
+<h2><span class="h2m"><span>Мы никогда не собираем деньги</span></span></h2>
+<p class="rv">Ни на заявки, ни на доставку, ни на сам проект. У нас нет ни счёта, ни карты, ни платных услуг. Помощница сама покупает нужное и отправляет в пункт выдачи. Если хотите помочь, станьте помощницей: выберите заявку и купите нужное сами.</p>
+<p class="alert rv"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M13 3 24 22H2Z" fill="none" stroke="#F5CF7E" stroke-width="2" stroke-linejoin="round"/><path d="M13 10v6M13 18.6v.2" stroke="#F5CF7E" stroke-width="2.2" stroke-linecap="round"/></svg><span>Если кто-то просит деньги от нашего имени, это мошенники. Ничего не переводите и нажмите в боте «Пожаловаться».</span></p>
+</div>
+</div>
+</section>
+<section class="block adresa" id="adresa">
+<div class="wrap">
+<h2><span class="h2m"><span>Наши настоящие адреса</span></span></h2>
+<ul class="addr" role="list">
+<li class="rv"><span class="k">Бот:</span> <a href="#" rel="noopener noreferrer">@nashe_okoshko_bot</a></li>
+<li class="rv"><span class="k">Канал:</span> <a href="#" rel="noopener noreferrer">@nashe_okoshko</a></li>
+<li class="rv"><span class="k">Сайт:</span> <a href="#">nashe-okoshko.ru</a></li>
+</ul>
+<p class="rv">Других адресов у нас нет: всё остальное с нашим названием — подделка. Мы не пишем первыми, не звоним и не просим денег.</p>
+</div>
+</section>
+</div>
+<section class="block voprosy" id="voprosy">
+<div class="wrap">
+<h2><span class="h2m"><span>Частые вопросы</span></span></h2>
+<div class="faq-list">
+<details class="faq rv">
+<summary>Это правда бесплатно?<span class="pm" aria-hidden="true"></span></summary>
+<p>Да. Вы ничего не платите и ничего не должны взамен. Если у вас просят деньги «за доставку», отзыв, фото или услугу, нажмите в боте «Пожаловаться».</p>
+</details>
+<details class="faq rv">
+<summary>Меня узнают по заявке?<span class="pm" aria-hidden="true"></span></summary>
+<p>В канале будут только город, пара слов о семье и список нужного, а район можно не указывать. Модератор уберёт из текста подробности, по которым вас могли бы узнать знакомые.</p>
+</details>
+<details class="faq rv">
+<summary>Зачем видеосообщение?<span class="pm" aria-hidden="true"></span></summary>
+<p>Чтобы убедиться, что заявку пишет живая женщина, а не мошенник. Вы называете кодовое слово, модератор смотрит запись и удаляет её сразу после решения по заявке.</p>
+</details>
+<details class="faq rv">
+<summary>Мне написал «модератор» в личные сообщения. Это вы?<span class="pm" aria-hidden="true"></span></summary>
+<p>Нет. Модераторы пишут только через бота @nashe_okoshko_bot. Не отвечайте, не переходите по ссылкам, не называйте никакие коды и нажмите в боте «Пожаловаться».</p>
+</details>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot dark">
+<div class="wrap">
+<a class="brand" href="#top">
+<svg class="mark" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true" focusable="false"><path d="M13.5 43V7.5H28"/><path d="M34.5 5V40.5H20"/><rect class="lit" x="20" y="14" width="8" height="20" fill="currentColor" stroke="none"/></svg>
+Наше окошко
+</a>
+<ul role="list">
+<li>По заявкам пишите только боту <a href="#" rel="noopener noreferrer">@nashe_okoshko_bot</a>: так безопаснее.</li>
+<li>Фонды, журналисты и все, у кого есть вопросы о проекте, пишите на <a href="#">hello@nashe-okoshko.ru</a>.</li>
+</ul>
+<p class="sos">Если вам или ребёнку угрожает опасность, звоните 112.</p>
+</div>
+</footer>
+</body>
+</html>
