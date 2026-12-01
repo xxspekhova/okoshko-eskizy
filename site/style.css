@@ -1,0 +1,229 @@
+/* Стили сайта. Оформление «Памятка».
+   Цвета и основные размеры собраны в блоке :root — менять их нужно только здесь. */
+:root{
+  --bg:#FAF8F4;            /* фон страницы */
+  --surface:#FFFFFF;       /* светлая плашка */
+  --ink:#1E1F24;           /* текст и тёмная плашка «без денег» */
+  --muted:#606062;         /* подписи и пояснения */
+  --line:#D5D3D1;          /* тонкие линии */
+  --accent:#27408B;        /* кнопки, ссылки, цифры шагов */
+  --accent-hover:#1C2F69;  /* кнопка под курсором */
+  --on-accent:#FFFFFF;     /* надпись на кнопке */
+  --light:#F2B400;         /* свет в знаке */
+  --radius:10px;           /* скругление кнопок и плашек */
+  --wrap:1080px;           /* наибольшая ширина страницы */
+  --measure:32em;          /* наибольшая длина строки: около 70 знаков */
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-wrap:break-word}
+h1,h2,h3{margin:0 0 .5em;font-weight:800;line-height:1.15}
+h1,h2{letter-spacing:-.02em}
+h1{font-size:32px;line-height:1.08}
+h2{font-size:26px}
+h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em}
+ul,ol{margin:0 0 1em;padding-left:1.3em}
+li{margin-bottom:.4em}
+a{color:var(--accent)}
+a:hover{color:var(--accent-hover)}
+svg{display:block}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+main p,main li,main summary{max-width:var(--measure)}
+
+/* Служебное: переход к содержанию, строка черновика, незаполненные заглушки */
+.skip{position:absolute;left:-999em;top:8px;z-index:20;padding:12px 16px;background:var(--ink);color:#fff}
+.skip:focus{left:8px}
+.draft{margin:0;padding:6px 16px;background:var(--ink);color:#fff;font-size:14px;line-height:1.4;text-align:center}
+.ph{border-bottom:1px dashed}
+.nowrap{white-space:nowrap}
+
+/* Шапка. На телефоне ссылки идут второй строкой и прокручиваются вбок */
+.site-header{background:var(--bg);border-bottom:1px solid var(--line)}
+.site-header__in{display:grid;grid-template-columns:1fr auto;align-items:center;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;justify-self:start;min-height:44px;margin-right:12px;color:var(--ink);font-size:18px;font-weight:800;line-height:1.2;text-decoration:none}
+.brand:hover{color:var(--ink)}
+.mark{flex:0 0 auto;width:30px;height:30px;margin-right:8px;color:var(--ink)}
+.lit{fill:var(--light)}
+.nav{grid-area:2/1/3/-1;margin:4px -20px -8px;padding:0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nav ul{display:flex;margin:0;padding:0;list-style:none;white-space:nowrap}
+.nav li{margin:0}
+.nav a{display:block;padding:11px 8px;color:var(--ink);font-size:15px;line-height:22px;text-decoration:none}
+.nav a:hover{text-decoration:underline}
+
+/* Кнопки: обе главные одинаковые */
+.btn{display:block;min-height:52px;padding:14px 22px;border-radius:var(--radius);background:var(--accent);color:var(--on-accent);font-size:17px;font-weight:700;line-height:24px;text-align:center;text-decoration:none}
+.btn:hover{background:var(--accent-hover);color:var(--on-accent)}
+.btn--small{min-height:48px;padding:12px 16px;font-size:15px;white-space:nowrap}
+.cta{margin:0 0 12px}
+.cta .btn+.btn{margin-top:12px}
+
+/* Первый экран */
+.hero{padding:28px 0 8px}
+.hero h1{font-size:40px}
+.motto{margin:0 0 10px;color:var(--muted);font-weight:700}
+.lead{font-size:18px}
+.cta-note{color:var(--muted);font-size:15px}
+.facts{margin:24px 0 0;padding:0;list-style:none}
+.facts li{max-width:none;margin:0;padding:14px 0;border-top:1px solid var(--line)}
+.facts strong{display:block}
+
+/* Блоки главной: над каждым тонкая линия */
+.block{padding:0 0 36px}
+.block>.wrap::before{content:"";display:block;margin-bottom:24px;border-top:1px solid var(--line)}
+.block h2{margin-bottom:.7em}
+.note{color:var(--muted);font-size:16px}
+.paths,.cols{display:grid;grid-row-gap:28px;margin-bottom:24px}
+.path .cta{margin-bottom:0}
+.steps{padding:0;list-style:none;counter-reset:step}
+.steps li{position:relative;min-height:40px;margin:0 0 18px;padding-left:44px;counter-increment:step}
+.steps li::before{content:counter(step);position:absolute;left:0;top:2px;color:var(--accent);font:800 36px/1 var(--sans)}
+.col p,.col ul{margin-bottom:0}
+
+/* «Мы никогда не собираем деньги» — самый заметный блок */
+.block--dengi{padding:0 16px 36px}
+.block--dengi>.wrap{padding:26px 20px 10px;border-radius:14px;background:var(--ink);color:var(--bg)}
+.block--dengi>.wrap::before{display:none}
+.block--dengi h2{font-size:30px;line-height:1.08}
+.alert{padding:16px 18px;border-radius:var(--radius);background:var(--accent);color:var(--on-accent);font-weight:700}
+
+/* Безопасность */
+.principles{padding:0;list-style:none}
+.principles li{margin:0;padding:14px 0;border-top:1px solid var(--line)}
+.table-wrap{margin:28px 0}
+.levels{width:100%;border-collapse:collapse}
+.levels caption{padding-bottom:12px;font-size:21px;font-weight:800;line-height:1.25;text-align:left}
+.levels th,.levels td{padding:12px 16px 12px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.levels th{border-top:0;border-bottom:1px solid var(--ink);color:var(--muted);font-size:15px;font-weight:600}
+.more a{display:inline-block;padding:10px 0;font-weight:700}
+
+/* Настоящие адреса */
+.addresses{margin:0 0 20px;padding:0;list-style:none}
+.addresses li{max-width:none;margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:20px;font-weight:700}
+.addresses li:last-child{border-bottom:1px solid var(--line)}
+.addresses a{padding:11px 0}
+
+/* Вопросы и ответы: раскрываются без скриптов */
+.faq-group{margin-top:28px}
+.faq{border-top:1px solid var(--line)}
+.faq:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:block;position:relative;max-width:none;padding:14px 44px 14px 0;font-weight:700;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:10px;top:21px;width:10px;height:10px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}
+.faq[open] summary::after{top:26px;transform:rotate(-135deg)}
+.faq p{margin:0 0 16px}
+
+/* Контакты */
+.contacts{padding:0;list-style:none}
+.alert--sos{border:3px solid var(--ink);background:var(--surface);color:var(--ink)}
+.helpline{font-weight:700}
+
+/* Подвал */
+.site-footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.site-footer ul{margin:0 0 12px;padding:0;list-style:none}
+.site-footer li{margin:0}
+.site-footer p{margin:0 0 12px}
+.footer-links a{display:inline-block;padding:11px 0}
+.footer-addr li{display:inline-block;margin-right:20px}
+.footer-addr a{display:inline-block;padding:11px 0}
+
+/* Страницы документов и страница «не найдено» */
+.doc{padding:28px 0 40px}
+.doc h1{font-size:30px}
+.doc__meta{margin:0 0 20px;color:var(--muted);font-size:16px}
+.doc__version{display:block}
+.doc__home{display:inline-block;padding:10px 0;font-weight:700}
+.doc__intro{margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--line);font-size:19px;line-height:1.5}
+.doc__text h2{margin:1.6em 0 .6em;font-size:22px;letter-spacing:-.01em}
+.doc__text li{margin-bottom:.7em}
+.doc__text ol{padding-left:1.6em}
+.notfound{padding:40px 0 56px}
+
+/* Видимый фокус при работе с клавиатуры */
+a:focus,summary:focus{outline:3px solid var(--accent);outline-offset:2px}
+a:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:0}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nav a:focus{outline-offset:-3px}
+
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Телефон: таблица уровней проверки превращается в карточки с подписями */
+@media (max-width:719px){
+  .levels,.levels caption,.levels tbody,.levels tr,.levels td{display:block}
+  .levels thead{display:none}
+  .levels tr{padding:10px 0 4px;border-top:1px solid var(--ink)}
+  .levels td{padding:4px 0 8px;border:0}
+  .levels td::before{content:attr(data-label);display:block;color:var(--muted);font-size:14px}
+}
+/* Небольшие телефоны: кнопка на первом экране, шапка в две строки */
+@media (max-width:399px){
+  .hero{padding-top:16px}
+  .hero h1{font-size:32px}
+  .motto{margin-bottom:6px}
+}
+@media (max-width:359px){
+  .brand{margin-right:8px;font-size:16px}
+  .mark{width:26px;height:26px;margin-right:6px}
+  .btn--small{padding:12px 10px}
+}
+@media (min-width:560px){
+  .cta{display:flex}
+  .cta .btn{flex:0 1 250px}
+  .cta .btn+.btn{margin:0 0 0 12px}
+}
+@media (min-width:760px){
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);grid-column-gap:28px}
+  .paths,.cols{grid-template-columns:1fr 1fr;grid-column-gap:40px}
+}
+
+/* Компьютер: шапка в одну строку и прилипает; у блоков заголовок слева, содержание справа */
+@media (min-width:860px){
+  body{font-size:18px}
+  h1{font-size:60px}
+  h2{font-size:34px}
+  h3{font-size:23px}
+  .wrap{padding-left:32px;padding-right:32px}
+  .site-header__in{grid-template-columns:1fr auto auto}
+  .nav{grid-area:auto;margin:0 24px 0 0;padding:0;overflow:visible}
+  .nav li{margin:0 0 0 28px}
+  .nav a{padding:11px 0}
+  .nav a:focus{outline-offset:2px}
+  [id]{scroll-margin-top:80px}
+  .hero{padding:56px 0 16px}
+  .hero__text{max-width:860px}
+  .lead{font-size:20px}
+  .block{padding-bottom:56px}
+  .block>.wrap{display:grid;grid-template-columns:1fr 2fr;grid-column-gap:48px}
+  .block>.wrap::before{grid-column:1/-1;grid-row:1;margin-bottom:32px}
+  .block>.wrap>*{grid-column:2}
+  .block>.wrap>h2{grid-column:1;grid-row:2/span 30}
+  .paths,.cols{grid-template-columns:1fr}
+  .block--dengi{padding-bottom:56px}
+  .block--dengi>.wrap{display:block;max-width:1016px;padding:44px 44px 28px}
+  .block--dengi h2{font-size:56px}
+  .doc{padding:56px 0 72px}
+  .doc h1{font-size:44px}
+  .notfound{padding:72px 0 96px}
+  /* Прилипает, только если браузер знает scroll-margin-top */
+  @supports (scroll-margin-top:0){.site-header{position:sticky;top:0;z-index:10}}
+}
+/* Две колонки внутри блока — когда им хватает ширины */
+@media (min-width:1080px){.paths,.cols{grid-template-columns:1fr 1fr}}
+
+/* Печать: без шапки, подвала и кнопок; плашки — в рамке */
+@media print{
+  .site-header,.site-footer,.skip,.cta,.doc__home,.nav{display:none}
+  body{background:#fff;color:#000;font-size:12pt}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:none;padding:0}
+  .doc{padding:0}
+  .doc h1{font-size:20pt}
+  .doc__text h2{font-size:14pt}
+  .draft{border:1px solid #000;background:#fff;color:#000}
+  .alert,.block--dengi>.wrap{border:2px solid;background:none;color:#000}
+  main p,main li{max-width:none}
+  h1,h2,h3{page-break-after:avoid}
+  li,p{orphans:3;widows:3}
+}
