@@ -81,15 +81,15 @@ svg{display:block}
 .hero{background:var(--accent);color:var(--on-sky);border-radius:0 0 32px 32px}
 .hero__in{display:grid;grid-template-areas:"art" "ground" "text" "facts"}
 .hero__art{grid-area:art;padding-top:6px}
-.facade{width:100%;height:auto;max-height:min(24vw,320px)}
+.facade{width:100%;height:auto;max-height:min(21vw,320px)}
 .hero__ground{grid-area:ground;height:2px;margin:0 calc(-1 * var(--gut));background:rgba(255,255,255,.3);transform-origin:left}
-.hero__text{grid-area:text;padding-top:12px;container-type:inline-size}
+.hero__text{grid-area:text;padding-top:8px;container-type:inline-size}
 .hero h1{color:#fff;font-size:clamp(34px,10.6vw,64px);font-size:min(74px,12.2cqi);letter-spacing:-.03em;line-height:1.02}
 .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
 .ln>span{display:block}
 .hero .lead{margin-top:10px;color:var(--on-sky-3);line-height:1.5}
 @media (max-width:759px){.hero h1{font-size:min(74px,11cqi)}}
-.hero .cta{margin-top:16px}
+.hero .cta{margin-top:14px}
 .cta-note{margin-top:12px;color:var(--on-sky-2);font-size:16px}
 .hero a:not(.btn){color:#fff}
 .facts{grid-area:facts;display:grid;gap:14px;margin:30px 0 0;padding:0 0 36px;list-style:none}
